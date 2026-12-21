@@ -4,25 +4,33 @@ A collection of practical QA work across API testing, browser automation, Python
 
 ## Projects
 
+### Weekly projects
+
+- [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) - a local Python + pytest API project covering product catalog, order creation, totals, stock validation, and negative cases.
+
 ### Playwright API and UI checks
+
 JavaScript tests written with Playwright Test. The suite covers authentication, fast route, plans, servers, subscriptions, a tariff currency UI check, negative cases, and input-validation/security-oriented cases.
 
 ### Python API testing
+
 A small independent pytest example using the public JSONPlaceholder demo API. It is original practice code created for this portfolio and is not copied from the instructor-led `aqa_tests_starter` repository.
 
 ### Postman API collections
+
 - GnuVPN API collection with 39 top-level requests/items.
 - GoRest API collection with a small public API workflow.
 
 ## Tech stack
 
 - JavaScript, Node.js, Playwright Test
-- Python, pytest, requests
+- Python, pytest, requests, FastAPI, HTTPX
 - Postman and JavaScript test scripts
 - API testing, negative testing, Git and GitHub
 
 ## Repository layout
 
+- `weekly-projects/` - standalone, scoped weekly QA projects
 - `playwright/` - Playwright tests, helpers, environment configuration
 - `python/` - independent pytest API example
 - `postman/` - Postman collections and usage notes
@@ -54,4 +62,4 @@ Import a JSON collection from `postman/collections/` and configure its variables
 
 ## Verification status
 
-The repository structure and source files have been reviewed and sanitized for this migration. Automated tests have not yet been executed from this repository, so no passing test result is claimed. Registration and high-volume scenarios are intentionally excluded from the default Playwright suite to avoid accidental account creation or load on a shared environment.
+The weekly Product and Orders API project is designed to run locally and uses an in-process mock API. Existing portfolio projects have their own setup instructions; their tests are not run as part of the weekly project.
