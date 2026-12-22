@@ -6,6 +6,7 @@ A collection of practical QA work across API testing, browser automation, Python
 
 ### Weekly projects
 
+- [Selenium Product Search UI Tests](weekly-projects/selenium-product-search/) - Python + Selenium + pytest UI automation using Page Object Model and explicit waits to search for a product.
 - [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) - a local Python + pytest API project covering product catalog, order creation, totals, stock validation, and negative cases.
 
 ### Playwright API and UI checks
@@ -24,13 +25,13 @@ A small independent pytest example using the public JSONPlaceholder demo API. It
 ## Tech stack
 
 - JavaScript, Node.js, Playwright Test
-- Python, pytest, requests, FastAPI, HTTPX
+- Python, pytest, Selenium, requests, FastAPI, HTTPX
 - Postman and JavaScript test scripts
 - API testing, negative testing, Git and GitHub
 
 ## Repository layout
 
-- `weekly-projects/` - standalone, scoped weekly QA projects
+- `weekly-projects/` - standalone, scoped weekly QA projects, including Selenium UI automation
 - `playwright/` - Playwright tests, helpers, environment configuration
 - `python/` - independent pytest API example
 - `postman/` - Postman collections and usage notes
