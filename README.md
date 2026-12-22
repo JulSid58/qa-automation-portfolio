@@ -49,6 +49,13 @@ npm test
 
 Fill the local `.env` file with base URLs and credentials for a dedicated authorized test account. The file is ignored by Git.
 
+To run only Chromium or open the HTML report, use the package scripts:
+
+```bash
+npm run test:chromium
+npm run report
+```
+
 ## Run Python tests
 
 ```bash
