@@ -1,43 +1,35 @@
 # QA Automation Portfolio
 
-A collection of practical QA work across API testing, browser automation, Python testing, Postman, and test documentation.
+Practical QA projects by Julia Sidorova, covering API testing, browser automation, negative scenarios and test documentation.
 
-## Projects
+## Start here
 
-### Weekly projects
+| Project | What it demonstrates | Stack |
+| --- | --- | --- |
+| [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) | Local demo API, positive and negative tests, isolated test data, order totals and stock validation | Python, pytest, FastAPI, HTTPX |
+| [Selenium Product Search UI Tests](weekly-projects/selenium-product-search/) | Page Object Model, explicit waits, product search and UI assertions | Python, Selenium, pytest |
+| [Playwright tests](playwright/) | Authentication, subscription and plan workflows, API validation and UI checks | JavaScript, Playwright |
+| [Python API testing](python/) | Independent API practice using JSONPlaceholder | Python, pytest, requests |
+| [Postman collections](postman/) | API workflows, environment variables and request validation | Postman, JavaScript |
+| [Test documentation](test-documentation/) | Coverage notes and testing decisions | QA documentation |
 
-- [Selenium Product Search UI Tests](weekly-projects/selenium-product-search/) - Python + Selenium + pytest UI automation using Page Object Model and explicit waits to search for a product.
-- [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) - a local Python + pytest API project covering product catalog, order creation, totals, stock validation, and negative cases.
+## Run the self-contained API project
 
-### Playwright API and UI checks
+This project uses an in-memory demo shop. It requires no external API, credentials or running web server.
 
-JavaScript tests written with Playwright Test. The suite covers authentication, fast route, plans, servers, subscriptions, a tariff currency UI check, negative cases, and input-validation/security-oriented cases.
+```bash
+cd weekly-projects/python-product-orders-api
+python -m pip install -r requirements.txt
+python -m pytest -v
+```
 
-### Python API testing
+### Continuous integration
 
-A small independent pytest example using the public JSONPlaceholder demo API. It is original practice code created for this portfolio and is not copied from the instructor-led `aqa_tests_starter` repository.
+The [Product and Orders API tests workflow](.github/workflows/product-orders-api.yml) runs the isolated suite on GitHub Actions and saves a JUnit XML report as an artifact. It does not run live-system tests or require secrets.
 
-### Postman API collections
+## Run the other projects
 
-- GnuVPN API collection with 39 top-level requests/items.
-- GoRest API collection with a small public API workflow.
-
-## Tech stack
-
-- JavaScript, Node.js, Playwright Test
-- Python, pytest, Selenium, requests, FastAPI, HTTPX
-- Postman and JavaScript test scripts
-- API testing, negative testing, Git and GitHub
-
-## Repository layout
-
-- `weekly-projects/` - standalone, scoped weekly QA projects, including Selenium UI automation
-- `playwright/` - Playwright tests, helpers, environment configuration
-- `python/` - independent pytest API example
-- `postman/` - Postman collections and usage notes
-- `test-documentation/` - coverage notes and migration decisions
-
-## Run Playwright
+### Playwright
 
 ```bash
 cd playwright
@@ -47,9 +39,9 @@ npx playwright install
 npm test
 ```
 
-Fill the local `.env` file with base URLs and credentials for a dedicated authorized test account. The file is ignored by Git.
+Configure the local environment using only a dedicated, authorized test system and account. Do not commit credentials or run these checks against production.
 
-## Run Python tests
+### Python API tests
 
 ```bash
 cd python
@@ -57,10 +49,14 @@ python -m pip install -r requirements.txt
 pytest -v
 ```
 
-## Run Postman collections
+### Postman
 
-Import a JSON collection from `postman/collections/` and configure its variables in a local Postman environment before sending requests.
+Import a collection from [postman/collections](postman/collections/) and configure local variables. The GnuVPN collection contains 39 requests with environment-based configuration; the GoRest collection demonstrates a public API workflow. Use only authorized test data.
 
-## Verification status
+## Tech stack
 
-The weekly Product and Orders API project is designed to run locally and uses an in-process mock API. Existing portfolio projects have their own setup instructions; their tests are not run as part of the weekly project.
+JavaScript, Node.js, Playwright, Python, pytest, Selenium, FastAPI, HTTPX, requests, Postman, Git and GitHub Actions.
+
+## Verification scope
+
+The self-contained Product and Orders API project is the CI target. Other projects have separate setup instructions and some need external demo or authorized test environments. They are not included in this workflow.
