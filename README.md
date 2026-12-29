@@ -42,7 +42,14 @@ npm test
 
 Configure the local environment using only a dedicated, authorized test system and account. Do not commit credentials or run these checks against production.
 
-### Python API tests
+To run only Chromium or open the HTML report, use the package scripts:
+
+```bash
+npm run test:chromium
+npm run report
+```
+
+## Run Python tests
 
 ```bash
 cd python

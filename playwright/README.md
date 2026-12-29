@@ -14,8 +14,8 @@ Enter authorized environment URLs and credentials in `.env`. Do not commit that 
 
 ```bash
 npm test
-npx playwright test --project=chromium
-npx playwright show-report
+npm run test:chromium
+npm run report
 ```
 
 The suite includes API checks and one tariff currency UI check. Registration requires a dedicated test identity and is skipped unless the relevant variables are configured. High-volume registration tests from the original source were left out of the default portfolio suite.
