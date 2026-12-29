@@ -1,0 +1,41 @@
+name: Product and Orders API tests
+
+on:
+  push:
+    paths:
+      - 'weekly-projects/python-product-orders-api/**'
+      - '.github/workflows/product-orders-api.yml'
+  pull_request:
+    paths:
+      - 'weekly-projects/python-product-orders-api/**'
+      - '.github/workflows/product-orders-api.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: weekly-projects/python-product-orders-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: weekly-projects/python-product-orders-api/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run isolated API tests
+        run: python -m pytest -v --junitxml=reports/junit.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: weekly-projects/python-product-orders-api/reports/junit.xml
+          if-no-files-found: warn
