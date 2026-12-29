@@ -73,7 +73,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2756|6RDf7RS1z4Wruf4SEmrhSrDWXah5MmP8ijTL5m4V",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -258,7 +258,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2220|VYaTdMPL59xaFpGfdUn3zI73t2iyHyggjVdkLoAv",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -296,7 +296,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "102849|DXO9lXf7Ydr4VWpRLV1Lij7sYephAuLIJR2HNPvN",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -338,7 +338,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "48925|i7e8yjisKXJqvNaBH3VvAHIZ9pD6bphGhNheduVQ",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -614,7 +614,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "94231|OMBtvEptGIsX5DQ67nZunLd5eQ7cS1tHjALE1S5z",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -656,7 +656,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "94232|3HAdqoINBJvQkOfffvFQq9DwKT7WbItSGc51d9Vs",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -695,7 +695,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "48929|Pdy4fp2JxaCCaN7su3vHiKZc0k6VNWTujvlnAwe0",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -742,7 +742,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2217|scnE6p8bEBIdhbLn5py7A8rgNA6BFQoBDGBsQF8I",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -776,7 +776,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2218|Rvk2vrwds405HaBwWPLFOZnLLzvfy1eSWBYPocIa",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -810,7 +810,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "94235|ikKT4diUDw4zi6wHBelZ6cJdfsyGneAqLQzahp91",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1002,7 +1002,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "22273|9M4VcWnVNTRkCyiPYBctWCEnw6RaMl1ZW7QWbik1",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1036,7 +1036,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2354|YgY6rfVsuVp8NE9SOBdra2R2eoWzpXQDFYBb5SSE",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1123,7 +1123,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2221|6a7SbWiH0J8cXnyCb1yYtCRk4TXqDy1wMZ2Y3ori",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1166,7 +1166,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "2221|6a7SbWiH0J8cXnyCb1yYtCRk4TXqDy1wMZ2Y3ori",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1204,7 +1204,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "94232|3HAdqoINBJvQkOfffvFQq9DwKT7WbItSGc51d9Vs",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
@@ -1294,7 +1294,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "80883|DDLE0ZntDmFiXy2MzoaTnVwt6ztdTSa2UkxJh0jp",
+              "value": "{{token}}",
               "type": "string"
             }
           ]
