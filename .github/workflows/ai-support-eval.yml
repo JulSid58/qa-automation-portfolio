@@ -1,0 +1,47 @@
+name: AI support evaluation
+
+on:
+  push:
+    paths:
+      - 'weekly-projects/ai-support-eval/**'
+      - '.github/workflows/ai-support-eval.yml'
+  pull_request:
+    paths:
+      - 'weekly-projects/ai-support-eval/**'
+      - '.github/workflows/ai-support-eval.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: weekly-projects/ai-support-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test evaluator
+        run: python -m unittest discover -s tests -v
+      - name: Run baseline evaluation
+        run: python evaluator.py --output reports/baseline.json
+      - name: Verify deliberately regressed candidate is rejected
+        shell: bash
+        run: |
+          set +e
+          python evaluator.py --responses fixtures/regressed.json --output reports/regressed.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-evaluation-reports
+          path: weekly-projects/ai-support-eval/reports/
+          if-no-files-found: warn
