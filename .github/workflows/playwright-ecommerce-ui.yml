@@ -1,0 +1,57 @@
+name: Playwright E-commerce UI
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'weekly-projects/playwright-ecommerce-ui/**'
+      - '.github/workflows/playwright-ecommerce-ui.yml'
+  pull_request:
+    paths:
+      - 'weekly-projects/playwright-ecommerce-ui/**'
+      - '.github/workflows/playwright-ecommerce-ui.yml'
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: Chromium UI tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: weekly-projects/playwright-ecommerce-ui
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run UI tests
+        run: npm test
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ecommerce-ui-report
+          path: weekly-projects/playwright-ecommerce-ui/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ecommerce-ui-test-results
+          path: weekly-projects/playwright-ecommerce-ui/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
