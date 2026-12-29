@@ -6,6 +6,7 @@ Practical QA projects by Julia Sidorova, covering API testing, browser automatio
 
 | Project | What it demonstrates | Stack |
 | --- | --- | --- |
+| [AI Support Assistant Evaluation](weekly-projects/ai-support-eval/) | Structured response checks, grounded citations, uncertainty, privacy and regression detection with synthetic LLM fixtures | Python, unittest, JSON, GitHub Actions |
 | [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) | Local demo API, positive and negative tests, isolated test data, order totals and stock validation | Python, pytest, FastAPI, HTTPX |
 | [Selenium Product Search UI Tests](weekly-projects/selenium-product-search/) | Page Object Model, explicit waits, product search and UI assertions | Python, Selenium, pytest |
 | [Playwright tests](playwright/) | Authentication, subscription and plan workflows, API validation and UI checks | JavaScript, Playwright |
@@ -59,4 +60,4 @@ JavaScript, Node.js, Playwright, Python, pytest, Selenium, FastAPI, HTTPX, reque
 
 ## Verification scope
 
-The self-contained Product and Orders API project is the CI target. Other projects have separate setup instructions and some need external demo or authorized test environments. They are not included in this workflow.
+The self-contained Product and Orders API suite and the [AI support evaluation project](weekly-projects/ai-support-eval/) each have dedicated CI workflows. The AI project uses synthetic responses, not a live model. Other projects have separate setup instructions and may need authorized test environments.
