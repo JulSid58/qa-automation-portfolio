@@ -1,0 +1,4 @@
+As a user, I want to sign in with my email and password so that I can access my account.
+
+The sign-in form contains an email field, a password field, and a Sign in button.
+The user should see an error message when the credentials are invalid.
