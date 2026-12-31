@@ -77,6 +77,10 @@ These remain available for reference but are not the primary projects.
 - [Postman collections](postman/) - example request workflows and validations.
 - [Test documentation](test-documentation/) - earlier coverage and migration notes.
 
+## Collaborative learning
+
+My instructor-led project contributions are separate from this independent portfolio. For concrete examples of my merged work in API testing, Pydantic, Playwright and algorithms, see [the collaborative QA practice section of my profile](https://github.com/JulSid58#collaborative-qa-practice).
+
 ## Verification and responsible testing
 
 The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The AI support project evaluates synthetic responses rather than claiming live model accuracy. Never commit credentials, private customer data or production configuration.
