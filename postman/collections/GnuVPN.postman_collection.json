@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "cb610ceb-4510-48e5-801d-7ab8e7b470ba",
-    "name": "GnuVPN",
+    "name": "VPN API testing - sanitized reference",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "21612092"
   },
@@ -35,12 +35,12 @@
           },
           {
             "key": "x-api-device-id",
-            "value": "hrjfjrfjrbfjrfr",
+            "value": "demoDev00000001",
             "type": "text"
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android",
+            "value": "Portfolio-QA/1.0",
             "type": "text"
           }
         ],
@@ -143,11 +143,11 @@
           },
           {
             "key": "user-agent",
-            "value": "GnuVpn Android"
+            "value": "Portfolio-QA/1.0"
           },
           {
             "key": "x-api-device-id",
-            "value": "qwerty123"
+            "value": "demoDev02"
           }
         ],
         "body": {
@@ -234,7 +234,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"ip\": \"89.219.183.19\"\n}"
+          "raw": "{\n  \"ip\": \"192.0.2.10\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/v1/fast-route3",
@@ -314,7 +314,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"ip\": \"89.219.183.19\"\n}"
+          "raw": "{\n  \"ip\": \"192.0.2.10\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/v5/optimal-route",
@@ -359,11 +359,11 @@
           },
           {
             "key": "user-agent",
-            "value": "GnuVpn Android"
+            "value": "Portfolio-QA/1.0"
           },
           {
             "key": "x-api-device-id",
-            "value": "qwerty123"
+            "value": "demoDev02"
           }
         ],
         "body": {
@@ -439,13 +439,13 @@
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn iOS",
+            "value": "Portfolio-QA/1.0",
             "type": "text",
             "disabled": true
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android",
+            "value": "Portfolio-QA/1.0",
             "type": "text"
           }
         ],
@@ -1142,7 +1142,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"firebase_analytics_id\": \"uniqFIREBASEid\",\n  \"old_token\": \"{{old_token}}\",\n  \"new_token\": \"{{new_token}}\"\n}"
+          "raw": "{\n  \"firebase_analytics_id\": \"demoAnalytics1\",\n  \"old_token\": \"{{old_token}}\",\n  \"new_token\": \"{{new_token}}\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/v1/update-user-data",
@@ -1257,7 +1257,7 @@
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android",
+            "value": "Portfolio-QA/1.0",
             "type": "text"
           }
         ],
@@ -1344,11 +1344,11 @@
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android"
+            "value": "Portfolio-QA/1.0"
           },
           {
             "key": "Host",
-            "value": "gnuvpn.com"
+            "value": "{{test_host}}"
           }
         ],
         "url": {
@@ -1388,11 +1388,11 @@
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android"
+            "value": "Portfolio-QA/1.0"
           },
           {
             "key": "Host",
-            "value": "gnuvpn.com"
+            "value": "{{test_host}}"
           }
         ],
         "body": {
@@ -1421,7 +1421,7 @@
       "response": []
     },
     {
-      "name": "https://gnuvpn.com/api/v4/sign-up",
+      "name": "https://VPN demo.com/api/v4/sign-up",
       "request": {
         "method": "POST",
         "header": [
@@ -1435,11 +1435,11 @@
           },
           {
             "key": "User-Agent",
-            "value": "GnuVpn Android"
+            "value": "Portfolio-QA/1.0"
           },
           {
             "key": "Host",
-            "value": "gnuvpn.com"
+            "value": "{{test_host}}"
           }
         ],
         "body": {
@@ -1468,7 +1468,7 @@
       "response": []
     },
     {
-      "name": "https://site.test.infra.gnuvpn.com/api/v5/check-api",
+      "name": "https://site.test.infra.VPN demo.com/api/v5/check-api",
       "request": {
         "method": "POST",
         "header": [
@@ -1507,7 +1507,7 @@
       "response": []
     },
     {
-      "name": "https://site.dev.infra.gnuvpn.com/api/v5/check-api",
+      "name": "https://site.dev.infra.VPN demo.com/api/v5/check-api",
       "request": {
         "method": "POST",
         "header": [
@@ -1651,6 +1651,11 @@
     {
       "key": "password",
       "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_host",
+      "value": "example.invalid",
       "type": "string"
     }
   ]
