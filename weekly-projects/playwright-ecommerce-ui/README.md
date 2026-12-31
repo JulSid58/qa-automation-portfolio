@@ -4,6 +4,11 @@ End-to-end UI automation for the public demo store [SauceDemo](https://www.sauce
 
 ## Test coverage
 
+Ten independent Chromium tests exercise authentication, cart state and checkout. Each test starts with a fresh browser context and uses public SauceDemo demo credentials.
+
+See [QA coverage matrix](QA-COVERAGE.md) for priorities, risks, automated evidence and manual follow-up tests.
+
+
 ### Authentication
 - Successful login with valid credentials
 - Locked-out user receives an error
@@ -11,17 +16,19 @@ End-to-end UI automation for the public demo store [SauceDemo](https://www.sauce
 
 ### Shopping cart
 - Add a product to the cart
-- Remove a product from the cart
+- Remove a product from the cart and verify the resulting empty state
+- Two named products persist after reload; removing one leaves the other and updates the badge
 
 ### Checkout
-- Complete an order with valid customer information
-- Checkout validation when the first name is missing
+- Complete a two-item order, reconcile displayed subtotal and total using integer cents, and verify the cart badge resets
+- Parameterized missing first name, last name and postal code validation; correct the invalid data and continue
 
 ## Project structure
 
 ```text
 .
 ├── pages/
+│   ├── cart.page.js
 │   ├── checkout.page.js
 │   ├── inventory.page.js
 │   └── login.page.js
@@ -29,6 +36,7 @@ End-to-end UI automation for the public demo store [SauceDemo](https://www.sauce
 │   ├── auth.spec.js
 │   ├── cart.spec.js
 │   └── checkout.spec.js
+├── QA-COVERAGE.md
 ├── playwright.config.js
 └── package.json
 ```
@@ -70,6 +78,9 @@ npm run report
 ```
 
 ## Continuous integration
+
+[![Playwright E-commerce UI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml)
+
 
 GitHub Actions runs the UI suite when files in this project or its workflow change, and on pull requests that modify the project. The workflow installs Chromium, executes the tests, and uploads the HTML report as an artifact. Failure screenshots, videos, and traces are retained by Playwright's test configuration.
 
