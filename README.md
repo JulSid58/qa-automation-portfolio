@@ -8,12 +8,14 @@ Practical projects that demonstrate a progression from risk-based manual testing
 | --- | --- | --- |
 | [Checkout quality case study](weekly-projects/python-product-orders-api/) | Investigate a real defect in a fictional API, turn it into a regression, verify transactional inventory and reconcile API results with SQL. [Test plan + bug report](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) | Python, pytest, FastAPI, SQLite · [![API CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml) |
 | [E-commerce UI automation](weekly-projects/playwright-ecommerce-ui/) | Browser-based authentication, cart and checkout scenarios; Page Objects, positive/negative coverage and diagnostic reports. | JavaScript, Playwright · [![UI CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml) |
+| [Android mobile QA automation lab](weekly-projects/mobile-qa-appium/) | Native demo app, 8 real emulator UI scenarios plus 8 host contract tests; checkout validation and diagnostic artifacts. [Verified Android run](https://github.com/JulSid58/qa-automation-portfolio/actions/runs/52912526792) | Python, pytest, Appium, UiAutomator2 · [![Mobile CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/mobile-qa-appium.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/mobile-qa-appium.yml) |
 | [LLM & RAG QA lab](weekly-projects/ai-support-eval/) | Evaluate retrieval, citations, answer quality, privacy and prompt injection across 18 scenarios; local Ollama integration and reproducible offline regression gate. [Verified report](weekly-projects/ai-support-eval/EVALUATION_REPORT.md) | Python, unittest, JSON, Ollama (optional) · [![AI evaluation CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml) |
+| [AI bug triage assistant](weekly-projects/ai-bug-triage/) | Validate bug reports, suggest severity with evidence and detect likely duplicates; 17 labeled cases and a regression gate. [Verified report](weekly-projects/ai-bug-triage/EVALUATION_REPORT.md) | Python, unittest, JSON, Ollama (optional) · [![Triage CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-bug-triage.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-bug-triage.yml) |
 | [AI-assisted test case generation](weekly-projects/ai-test-case-generator/) | Generate structured test cases from requirements, validate model responses and test the integration with a mocked client. | Python, pytest, OpenAI API · [![Generator CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml) |
 
 ## Reviewer quick start
 
-The checkout and AI evaluation suites are self-contained. The generator unit tests mock the model, so a key is only required for a live generation run. The e-commerce UI suite uses a public demo site.
+The checkout, AI evaluation, and bug triage suites are self-contained. The Android project includes its own demo app; host tests run without an emulator. The generator unit tests mock the model, so a key is only required for a live generation run. The e-commerce UI suite uses a public demo site.
 
 Clone the repository and run these commands **from its root** (each block is independent).
 
@@ -34,6 +36,27 @@ cd weekly-projects/playwright-ecommerce-ui
 npm install
 npx playwright install chromium
 npm test
+```
+
+**Native Android automation (host contract checks)**
+
+```bash
+cd weekly-projects/mobile-qa-appium
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -m "not mobile" -v
+```
+
+For actual Appium device tests, follow the [Android setup guide](weekly-projects/mobile-qa-appium/README.md).
+
+**AI bug triage (offline evaluation)**
+
+```bash
+cd weekly-projects/ai-bug-triage
+python triage.py fixtures/sample_report.json
+python -m unittest discover -s tests -v
+python evaluate.py --output reports/baseline.json
 ```
 
 **AI regression evaluation**
@@ -63,6 +86,8 @@ For Windows PowerShell use `.venv\Scripts\Activate.ps1`. More setup details, ass
 | Risk assessment, reproducible bug reports and traceability | [Checkout case study](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) |
 | API contracts, negative scenarios and database reconciliation | [Checkout API tests](weekly-projects/python-product-orders-api/tests/) |
 | Browser automation, Page Object Model and debugging artifacts | [Playwright e-commerce](weekly-projects/playwright-ecommerce-ui/) |
+| Native Android testing, UiAutomator2 and mobile failure diagnostics | [Mobile QA lab](weekly-projects/mobile-qa-appium/) |
+| Structured bug reports, explainable severity and duplicate detection | [AI bug triage](weekly-projects/ai-bug-triage/) |
 | AI test design, deterministic regression and response validation | [AI evaluation](weekly-projects/ai-support-eval/) and [test case generator](weekly-projects/ai-test-case-generator/) |
 | CI/CD and test evidence | [GitHub Actions](https://github.com/JulSid58/qa-automation-portfolio/actions): workflow status, logs and uploaded artifacts where configured |
 
@@ -83,4 +108,4 @@ My instructor-led project contributions are separate from this independent portf
 
 ## Verification and responsible testing
 
-The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The LLM/RAG lab runs deterministic synthetic response fixtures by default and supports optional local-model evaluation; no live inference accuracy is claimed by the offline report. Never commit credentials, private customer data or production configuration.
+The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The LLM/RAG lab runs deterministic synthetic response fixtures by default and supports optional local-model evaluation; no live inference accuracy is claimed by the offline report. The bug triage metrics also use synthetic labeled data; its local LLM adapter is optional. Never commit credentials, private customer data or production configuration.
