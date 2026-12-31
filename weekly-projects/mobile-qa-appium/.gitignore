@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+artifacts/
+demo-app/.gradle/
+demo-app/local.properties
+demo-app/app/build/
