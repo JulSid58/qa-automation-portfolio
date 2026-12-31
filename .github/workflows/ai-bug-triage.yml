@@ -1,0 +1,59 @@
+name: AI bug triage quality gate
+
+on:
+  push:
+    paths:
+      - 'weekly-projects/ai-bug-triage/**'
+      - '.github/workflows/ai-bug-triage.yml'
+  pull_request:
+    paths:
+      - 'weekly-projects/ai-bug-triage/**'
+      - '.github/workflows/ai-bug-triage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  triage-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: weekly-projects/ai-bug-triage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit, API contract, and CLI tests
+        run: python -m unittest discover -s tests -v
+      - name: Triage a complete and an incomplete report
+        run: |
+          python triage.py fixtures/sample_report.json --output reports/sample-triage.json
+          python triage.py fixtures/incomplete_report.json --output reports/incomplete-triage.json
+      - name: Evaluate deterministic baseline
+        run: python evaluate.py --output reports/baseline.json
+      - name: Reject deliberately corrupted triage output
+        shell: bash
+        run: |
+          set +e
+          python evaluate.py --candidate regressed --output reports/regressed.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Detect duplicate retrieval threshold regression
+        shell: bash
+        run: |
+          set +e
+          python evaluate.py --threshold 0.95 --output reports/high-threshold.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-bug-triage-evidence
+          path: weekly-projects/ai-bug-triage/reports/
+          if-no-files-found: warn
