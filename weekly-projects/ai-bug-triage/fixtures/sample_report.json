@@ -1,0 +1,21 @@
+{
+  "id": "NEW-01",
+  "area": "checkout",
+  "title": "Duplicate card charge after payment checkout",
+  "environment": {
+    "platform": "web",
+    "version": "demo-1.4.2"
+  },
+  "steps": [
+    "Open the affected feature",
+    "Perform the action described in the report"
+  ],
+  "expected": "One charge per order.",
+  "actual": "One order causes duplicate payment charge when submitting checkout.",
+  "reproducibility": "always",
+  "impact": {
+    "kind": "core_function",
+    "scope": "one",
+    "workaround": false
+  }
+}
