@@ -1,61 +1,54 @@
-# Product and Orders API Test Suite
+# Product and Orders API | Checkout quality case study
 
-A compact, original QA automation project for a fictional online shop. It uses Python, pytest, FastAPI, and HTTPX to verify product catalog and order workflows against a local in-memory API.
+[![API regression CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml)
 
-## Coverage
+A self-contained QA automation project for a fictional shop. It tests the API, order lifecycle, inventory, money calculations and database consistency without a live server, credentials or production data.
 
-- Product catalog returns the expected list and item count.
-- Product details return the correct data; unknown products return 404.
-- Successful order creation calculates line totals and the order total.
-- Orders can be retrieved after creation.
-- Insufficient stock returns 409.
-- Unknown products and unknown orders return 404.
-- Invalid payloads, empty carts, non-positive quantities, and quantities above the limit return 422.
+**Start here:** [Risk-based test plan, defect investigation and regression evidence](QA_CASE_STUDY.md).
 
-The API is a local mock created by this project. Tests do not create real accounts, contact production systems, or require internet access.
+## What it demonstrates
 
-## Requirements
+- Functional and contract testing with pytest, HTTPX and FastAPI's TestClient.
+- Negative and boundary coverage: missing products, empty carts, invalid quantities and out-of-stock items.
+- Stateful scenarios: duplicate cart lines, exact-stock checkout, subsequent orders and competing checkouts.
+- Independent SQL assertions for stored orders, inventory and exact integer-cent totals.
+- Atomic updates: a failed checkout must not leave partial inventory reservations or order rows.
+- Isolated test data and CI reporting using JUnit XML.
 
-- Python 3.10+
-- pip
+## Run locally
 
-## Setup
-
-From the repository root:
+Use Python 3.10+; CI uses Python 3.12.
 
 ```bash
 cd weekly-projects/python-product-orders-api
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-cp .env.example .env
+python -m pytest -v
 ```
 
-The environment file contains a local placeholder URL for reference. The automated tests use FastAPI's in-process TestClient, so no server or external URL is required.
+On Windows, activate with `.venv\Scripts\activate`.
 
-## Run tests
+Run a focused inventory regression or generate a report:
 
 ```bash
-pytest -v
+python -m pytest tests/test_inventory.py -v
+python -m pytest --junitxml=reports/junit.xml
 ```
 
-Run one test module:
+The suite uses an isolated SQLite database for each app instance. Tests exercise the actual HTTP routes in-process; the SQL checks use their own connection to a disposable database file. No network access is needed after dependency installation.
 
-```bash
-pytest -v tests/test_orders_api.py
-```
+## Structure
 
-## Project structure
+| Path | Purpose |
+| --- | --- |
+| [app/main.py](app/main.py) | Fictional FastAPI service and transactional SQLite storage |
+| [tests/test_products_api.py](tests/test_products_api.py) | Product catalog and lookup tests |
+| [tests/test_orders_api.py](tests/test_orders_api.py) | Happy path, response contract and invalid input tests |
+| [tests/test_inventory.py](tests/test_inventory.py) | Stock, concurrency, transaction and SQL reconciliation regression |
+| [QA_CASE_STUDY.md](QA_CASE_STUDY.md) | Requirements, test design, reproducible defect and evidence |
+| [CI workflow](../../.github/workflows/product-orders-api.yml) | Python setup, pytest execution and JUnit artifact |
 
-```text
-app/
-  main.py                 # Demo shop API and isolated app factory
-tests/
-  test_products_api.py    # Product catalog positive and negative checks
-  test_orders_api.py      # Order workflow, validation, and error checks
-.env.example
-pytest.ini
-requirements.txt
-```
+## Scope
 
-Each test creates an isolated application instance so order state does not leak between tests.
+The demo deliberately focuses on checkout consistency rather than pretending to be a full commerce platform. Authentication, payment gateway integration, deployment, load testing and distributed database behavior are outside scope. The concurrency test covers simultaneous requests to one app instance; it is not a throughput benchmark.
