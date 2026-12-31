@@ -8,7 +8,7 @@ Practical projects that demonstrate a progression from risk-based manual testing
 | --- | --- | --- |
 | [Checkout quality case study](weekly-projects/python-product-orders-api/) | Investigate a real defect in a fictional API, turn it into a regression, verify transactional inventory and reconcile API results with SQL. [Test plan + bug report](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) | Python, pytest, FastAPI, SQLite · [![API CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml) |
 | [E-commerce UI automation](weekly-projects/playwright-ecommerce-ui/) | Browser-based authentication, cart and checkout scenarios; Page Objects, positive/negative coverage and diagnostic reports. | JavaScript, Playwright · [![UI CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml) |
-| [AI support assistant evaluation](weekly-projects/ai-support-eval/) | Reproducible regression checks for response contracts, citations, privacy, unsupported claims and ambiguity using synthetic fixtures. | Python, unittest, JSON · [![AI evaluation CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml) |
+| [LLM & RAG QA lab](weekly-projects/ai-support-eval/) | Evaluate retrieval, citations, answer quality, privacy and prompt injection across 18 scenarios; local Ollama integration and reproducible offline regression gate. [Verified report](weekly-projects/ai-support-eval/EVALUATION_REPORT.md) | Python, unittest, JSON, Ollama (optional) · [![AI evaluation CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml) |
 | [AI-assisted test case generation](weekly-projects/ai-test-case-generator/) | Generate structured test cases from requirements, validate model responses and test the integration with a mocked client. | Python, pytest, OpenAI API · [![Generator CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml) |
 
 ## Reviewer quick start
@@ -41,7 +41,7 @@ npm test
 ```bash
 cd weekly-projects/ai-support-eval
 python -m unittest discover -s tests -v
-python evaluator.py --output reports/baseline.json
+python rag_lab.py --repeats 3 --output reports/rag-baseline.json
 ```
 
 **AI test case generator (mocked API)**
@@ -83,4 +83,4 @@ My instructor-led project contributions are separate from this independent portf
 
 ## Verification and responsible testing
 
-The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The AI support project evaluates synthetic responses rather than claiming live model accuracy. Never commit credentials, private customer data or production configuration.
+The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The LLM/RAG lab runs deterministic synthetic response fixtures by default and supports optional local-model evaluation; no live inference accuracy is claimed by the offline report. Never commit credentials, private customer data or production configuration.
