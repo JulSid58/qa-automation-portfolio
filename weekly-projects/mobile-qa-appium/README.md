@@ -78,7 +78,7 @@ Use the designated local test emulator or a dedicated authorized test device; th
 
 ## CI and evidence
 
-The [Mobile QA Lab workflow](../../.github/workflows/mobile-qa-appium.yml) runs host checks and builds the APK when this project changes. The emulator job is opt-in using **Run workflow > Run Android emulator tests** so normal pull requests do not require device provisioning. It launches an API 34 emulator, starts Appium, runs the explicitly selected mobile tests and uploads reports/logs.
+The [Mobile QA Lab workflow](../../.github/workflows/mobile-qa-appium.yml) runs host checks, builds the APK and launches an API 34 emulator on pull requests and pushes to main that change this project. It starts Appium, runs the explicitly selected mobile tests and uploads reports/logs. For an extra manual run, choose **Run workflow > Run Android emulator tests**.
 
 **Verification scope:** See CI status and its artifacts. The host contract tests exercise actual Python/Appium configuration and mocked page/evidence paths, not a running app. Android build and device run require an SDK/AVD; only claim a device test result when the emulator job's JUnit report exists. No commercial automation experience or production quality claims are implied.
 
