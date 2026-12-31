@@ -20,7 +20,7 @@ test(`Fast route API ${API_VERSION}`, async ({ request }) => {
       Accept: 'application/json'
     },
     params: {
-      ip: "8.8.8.8"
+      ip: "192.0.2.11"
     }
   });
 
