@@ -8,6 +8,10 @@ export class CheckoutPage {
     this.continueButton = page.getByTestId('continue');
     this.finishButton = page.getByTestId('finish');
     this.errorMessage = page.getByTestId('error');
+    this.itemPrices = page.getByTestId('inventory-item-price');
+    this.subtotalLabel = page.getByTestId('subtotal-label');
+    this.taxLabel = page.getByTestId('tax-label');
+    this.totalLabel = page.getByTestId('total-label');
     this.completeHeader = page.getByTestId('complete-header');
   }
 

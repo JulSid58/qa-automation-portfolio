@@ -5,11 +5,20 @@ export class InventoryPage {
     this.inventoryItems = page.getByTestId('inventory-item');
     this.cartLink = page.getByTestId('shopping-cart-link');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
-    this.addToCartButtons = page.getByRole('button', { name: /add to cart/i });
   }
 
-  async addFirstItemToCart() {
-    await this.addToCartButtons.first().click();
+  product(name) {
+    return this.inventoryItems.filter({
+      has: this.page.getByText(name, { exact: true })
+    });
+  }
+
+  async addProductToCart(name) {
+    await this.product(name).getByRole('button', { name: 'Add to cart' }).click();
+  }
+
+  async removeProductFromCart(name) {
+    await this.product(name).getByRole('button', { name: 'Remove' }).click();
   }
 
   async openCart() {
