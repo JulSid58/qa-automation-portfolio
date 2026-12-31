@@ -38,6 +38,24 @@ jobs:
           code=$?
           set -e
           test "$code" -eq 1
+      - name: Run RAG baseline (repeatability, no external model)
+        run: python rag_lab.py --repeats 3 --output reports/rag-baseline.json
+      - name: Reject deliberately regressed RAG candidate
+        shell: bash
+        run: |
+          set +e
+          python rag_lab.py --responses regressed --output reports/rag-regressed.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Detect retrieval coverage regression
+        shell: bash
+        run: |
+          set +e
+          python rag_lab.py --top-k 1 --output reports/rag-retrieval-regressed.json
+          code=$?
+          set -e
+          test "$code" -eq 1
       - name: Upload evaluation reports
         if: always()
         uses: actions/upload-artifact@v4
