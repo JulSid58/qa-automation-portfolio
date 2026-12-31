@@ -8,7 +8,7 @@ cp .env.example .env
 npx playwright install
 ```
 
-Enter authorized environment URLs and credentials in `.env`. Do not commit that file.
+Enter authorized test or staging URLs and dedicated test-account credentials in `.env` (choose `TEST_ENV=test` or `TEST_ENV=stage`). Do not commit that file. The legacy configuration has a production option for compatibility; do not configure or select it for these portfolio checks. The public IP-shaped request fixtures are synthetic documentation addresses, not real user IPs. The original service was not contacted during fixture anonymization. If a success scenario requires a routable/geolocatable IP, substitute an approved fixture for your controlled test system before running it; documentation IPs may not produce successful routing responses.
 
 ## Run
 

@@ -16,7 +16,7 @@ test('Fast route without token', async ({ request }) => {
       Accept: 'application/json'
     },
     params: {
-      ip: "8.8.8.8"
+      ip: "192.0.2.11"
     }
   });
 
@@ -39,7 +39,7 @@ test('Fast route with wrong token', async ({ request }) => {
       Accept: 'application/json'
     },
     params: {
-      ip: "8.8.8.8"
+      ip: "192.0.2.11"
     }
   });
 
@@ -62,7 +62,7 @@ test('Fast route with empty token', async ({ request }) => {
       Accept: 'application/json'
     },
     params: {
-      ip: "8.8.8.8"
+      ip: "192.0.2.11"
     }
   });
 
