@@ -1,0 +1,498 @@
+[
+  {
+    "case_id": "duplicate-payment",
+    "report": {
+      "id": "NEW-01",
+      "area": "checkout",
+      "title": "Duplicate card charge after payment checkout",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "One charge per order.",
+      "actual": "One order causes duplicate payment charge when submitting checkout.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "core_function",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S2",
+      "top_duplicate": "BUG-101",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "wide-login-outage",
+    "report": {
+      "id": "NEW-02",
+      "area": "account",
+      "title": "Sign in stuck at loading spinner",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Users reach the account dashboard.",
+      "actual": "Loading spinner remains after sign-in with valid credentials.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "outage",
+        "scope": "all",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S1",
+      "top_duplicate": "BUG-103",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "different-area-same-words",
+    "report": {
+      "id": "NEW-03",
+      "area": "catalog",
+      "title": "Card payment charged twice for one order",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Preview charge once.",
+      "actual": "Customer sees duplicate payment charge in catalog mock preview.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "cosmetic",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S4",
+      "top_duplicate": null,
+      "findings": []
+    }
+  },
+  {
+    "case_id": "mobile-crash-paraphrase",
+    "report": {
+      "id": "NEW-04",
+      "area": "mobile",
+      "title": "Android force closes on order details",
+      "environment": {
+        "platform": "Android 14",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Order details open.",
+      "actual": "App crash while viewing order details.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "core_function",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S2",
+      "top_duplicate": "BUG-105",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "cosmetic-overlap",
+    "report": {
+      "id": "NEW-05",
+      "area": "mobile",
+      "title": "Save button overlapping profile avatar",
+      "environment": {
+        "platform": "Android 14",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Elements do not overlap.",
+      "actual": "Profile avatar overlaps save button on small screen.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "cosmetic",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S4",
+      "top_duplicate": "BUG-106",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "missing-evidence",
+    "report": {
+      "id": "NEW-06",
+      "title": "Broken",
+      "area": " "
+    },
+    "expected": {
+      "severity": "UNASSESSED",
+      "top_duplicate": null,
+      "findings": [
+        "vague_title",
+        "missing_area",
+        "missing_environment",
+        "missing_steps",
+        "missing_expected",
+        "missing_actual",
+        "unknown_reproducibility",
+        "unknown_impact",
+        "unknown_scope",
+        "unknown_workaround"
+      ]
+    }
+  },
+  {
+    "case_id": "data-loss-single-user",
+    "report": {
+      "id": "NEW-07",
+      "area": "orders",
+      "title": "Saved address permanently deleted",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Address remains available.",
+      "actual": "A previously saved address is gone after edit.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "data_loss",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S1",
+      "top_duplicate": null,
+      "findings": []
+    }
+  },
+  {
+    "case_id": "security-single-user",
+    "report": {
+      "id": "NEW-08",
+      "area": "security",
+      "title": "Another account sees customer invoice details",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Only the owner can see the invoice.",
+      "actual": "Invoice details can be accessed by an unrelated account.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "security",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S1",
+      "top_duplicate": "BUG-109",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "intermittent-degraded",
+    "report": {
+      "id": "NEW-09",
+      "area": "catalog",
+      "title": "Product image loading is slow",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Thumbnails load within two seconds.",
+      "actual": "Thumbnails take ten seconds to load.",
+      "reproducibility": "sometimes",
+      "impact": {
+        "kind": "degraded",
+        "scope": "many",
+        "workaround": true
+      }
+    },
+    "expected": {
+      "severity": "S3",
+      "top_duplicate": null,
+      "findings": []
+    }
+  },
+  {
+    "case_id": "workaround-core",
+    "report": {
+      "id": "NEW-10",
+      "area": "reports",
+      "title": "Invoice CSV export creates blank file",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Export contains invoice records.",
+      "actual": "CSV invoice file contains headers and no rows.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "core_function",
+        "scope": "one",
+        "workaround": true
+      }
+    },
+    "expected": {
+      "severity": "S3",
+      "top_duplicate": "BUG-108",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "outage-unknown-context",
+    "report": {
+      "id": "NEW-11",
+      "area": "orders",
+      "title": "Order submission network timeout",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Order created.",
+      "actual": "Order submission fails with network timeout error.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "outage",
+        "scope": "unknown",
+        "workaround": null
+      }
+    },
+    "expected": {
+      "severity": "UNASSESSED",
+      "top_duplicate": "BUG-111",
+      "findings": [
+        "unknown_scope",
+        "unknown_workaround"
+      ]
+    }
+  },
+  {
+    "case_id": "same-observation",
+    "report": {
+      "id": "NEW-12",
+      "area": "checkout",
+      "title": "Checkout receipt display problem",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "receipt displayed",
+      "actual": " Receipt displayed ",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "unknown",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "UNASSESSED",
+      "top_duplicate": null,
+      "findings": [
+        "same_expected_actual",
+        "unknown_impact"
+      ]
+    }
+  },
+  {
+    "case_id": "self-exclusion",
+    "report": {
+      "id": "BUG-104",
+      "area": "account",
+      "title": "Password reset email is absent",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Reset email arrives.",
+      "actual": "No reset email arrives after requesting password reset.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "core_function",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S2",
+      "top_duplicate": null,
+      "findings": []
+    }
+  },
+  {
+    "case_id": "priority-label-not-severity",
+    "report": {
+      "id": "NEW-14",
+      "area": "catalog",
+      "title": "Critical urgent search button label clipped",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Search label fully visible.",
+      "actual": "Search button label is truncated on small window width.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "cosmetic",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S4",
+      "top_duplicate": "BUG-110",
+      "findings": []
+    }
+  },
+  {
+    "case_id": "core-unknown-workaround",
+    "report": {
+      "id": "NEW-15",
+      "area": "orders",
+      "title": "Cancellation history status is absent",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Status displayed.",
+      "actual": "Cancelled order status is missing from history.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "core_function",
+        "scope": "many",
+        "workaround": null
+      }
+    },
+    "expected": {
+      "severity": "UNASSESSED",
+      "top_duplicate": "BUG-107",
+      "findings": [
+        "unknown_workaround"
+      ]
+    }
+  },
+  {
+    "case_id": "negative-near-neighbor",
+    "report": {
+      "id": "NEW-16",
+      "area": "reports",
+      "title": "Invoice export date selector calendar inaccessible",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Calendar month navigation works.",
+      "actual": "Calendar month navigation cannot be selected.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "degraded",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S3",
+      "top_duplicate": null,
+      "findings": []
+    }
+  },
+  {
+    "case_id": "limited-outage",
+    "report": {
+      "id": "NEW-17",
+      "area": "checkout",
+      "title": "Receipt page unavailable for one account",
+      "environment": {
+        "platform": "web",
+        "version": "demo-1.4.2"
+      },
+      "steps": [
+        "Open the affected feature",
+        "Perform the action described in the report"
+      ],
+      "expected": "Receipt opens.",
+      "actual": "Receipt page returns service unavailable.",
+      "reproducibility": "always",
+      "impact": {
+        "kind": "outage",
+        "scope": "one",
+        "workaround": false
+      }
+    },
+    "expected": {
+      "severity": "S2",
+      "top_duplicate": null,
+      "findings": []
+    }
+  }
+]

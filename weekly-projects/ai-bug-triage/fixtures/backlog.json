@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BUG-101",
+    "area": "checkout",
+    "title": "Card payment charged twice for one order",
+    "actual": "Customer receives duplicate payment charge after submitting checkout."
+  },
+  {
+    "id": "BUG-102",
+    "area": "checkout",
+    "title": "Checkout coupon discount calculation incorrect",
+    "actual": "Order discount total is incorrect when coupon applied."
+  },
+  {
+    "id": "BUG-103",
+    "area": "account",
+    "title": "Login stays on loading spinner",
+    "actual": "Loading spinner remains after login with valid credentials."
+  },
+  {
+    "id": "BUG-104",
+    "area": "account",
+    "title": "Password reset email is absent",
+    "actual": "No reset email arrives after requesting password reset."
+  },
+  {
+    "id": "BUG-105",
+    "area": "mobile",
+    "title": "Android app crash when opening order details",
+    "actual": "Application abruptly closes while viewing order details."
+  },
+  {
+    "id": "BUG-106",
+    "area": "mobile",
+    "title": "Profile avatar overlaps save button",
+    "actual": "Avatar and save button overlap on small screen."
+  },
+  {
+    "id": "BUG-107",
+    "area": "orders",
+    "title": "Order status missing after cancellation",
+    "actual": "Cancelled order status is absent from history."
+  },
+  {
+    "id": "BUG-108",
+    "area": "reports",
+    "title": "CSV invoice export creates empty file",
+    "actual": "Exported invoice file contains headers and no rows."
+  },
+  {
+    "id": "BUG-109",
+    "area": "security",
+    "title": "Unauthorised customer sees another customer's invoice",
+    "actual": "Invoice details can be accessed by another account."
+  },
+  {
+    "id": "BUG-110",
+    "area": "catalog",
+    "title": "Search button label is truncated",
+    "actual": "Search button label clips at small window width."
+  },
+  {
+    "id": "BUG-111",
+    "area": "orders",
+    "title": "Order submission fails with network timeout",
+    "actual": "After submitting order a network timeout error appears."
+  },
+  {
+    "id": "BUG-112",
+    "area": "reports",
+    "title": "CSV report export fails when date range is empty",
+    "actual": "Export report returns an error for empty date range."
+  }
+]
