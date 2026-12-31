@@ -1,70 +1,82 @@
-# QA Automation Portfolio
+# Julia Sidorova | QA Engineering Portfolio
 
-Practical QA projects by Julia Sidorova, covering API testing, browser automation, negative scenarios and test documentation.
+Practical projects that demonstrate a progression from risk-based manual testing and API investigation to repeatable automation, CI and AI product quality. Everything here is a portfolio exercise or sanitized example; it does not represent a production system.
 
-## Start here
+## Featured projects
 
-| Project | What it demonstrates | Stack |
+| Project | Why it matters | Stack and evidence |
 | --- | --- | --- |
-| [AI Support Assistant Evaluation](weekly-projects/ai-support-eval/) | Structured response checks, grounded citations, uncertainty, privacy and regression detection with synthetic LLM fixtures | Python, unittest, JSON, GitHub Actions |
-| [Product and Orders API Test Suite](weekly-projects/python-product-orders-api/) | Local demo API, positive and negative tests, isolated test data, order totals and stock validation | Python, pytest, FastAPI, HTTPX |
-| [Selenium Product Search UI Tests](weekly-projects/selenium-product-search/) | Page Object Model, explicit waits, product search and UI assertions | Python, Selenium, pytest |
-| [Playwright tests](playwright/) | Authentication, subscription and plan workflows, API validation and UI checks | JavaScript, Playwright |
-| [Python API testing](python/) | Independent API practice using JSONPlaceholder | Python, pytest, requests |
-| [Postman collections](postman/) | API workflows, environment variables and request validation | Postman, JavaScript |
-| [Test documentation](test-documentation/) | Coverage notes and testing decisions | QA documentation |
+| [Checkout quality case study](weekly-projects/python-product-orders-api/) | Investigate a real defect in a fictional API, turn it into a regression, verify transactional inventory and reconcile API results with SQL. [Test plan + bug report](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) | Python, pytest, FastAPI, SQLite · [![API CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml) |
+| [E-commerce UI automation](weekly-projects/playwright-ecommerce-ui/) | Browser-based authentication, cart and checkout scenarios; Page Objects, positive/negative coverage and diagnostic reports. | JavaScript, Playwright · [![UI CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml) |
+| [AI support assistant evaluation](weekly-projects/ai-support-eval/) | Reproducible regression checks for response contracts, citations, privacy, unsupported claims and ambiguity using synthetic fixtures. | Python, unittest, JSON · [![AI evaluation CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml) |
+| [AI-assisted test case generation](weekly-projects/ai-test-case-generator/) | Generate structured test cases from requirements, validate model responses and test the integration with a mocked client. | Python, pytest, OpenAI API · [![Generator CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-test-case-generator.yml) |
 
-## Run the self-contained API project
+## Reviewer quick start
 
-This project uses an in-memory demo shop. It requires no external API, credentials or running web server.
+The checkout and AI evaluation suites are self-contained. The generator unit tests mock the model, so a key is only required for a live generation run. The e-commerce UI suite uses a public demo site.
+
+Clone the repository and run these commands **from its root** (each block is independent).
+
+**Checkout: API + SQL verification**
 
 ```bash
 cd weekly-projects/python-product-orders-api
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest -v
 ```
 
-### Continuous integration
-
-The [Product and Orders API tests workflow](.github/workflows/product-orders-api.yml) runs the isolated suite on GitHub Actions and saves a JUnit XML report as an artifact. It does not run live-system tests or require secrets.
-
-## Run the other projects
-
-### Playwright
+**Playwright e-commerce UI**
 
 ```bash
-cd playwright
+cd weekly-projects/playwright-ecommerce-ui
 npm install
-cp .env.example .env
-npx playwright install
+npx playwright install chromium
 npm test
 ```
 
-Configure the local environment using only a dedicated, authorized test system and account. Do not commit credentials or run these checks against production.
-
-To run only Chromium or open the HTML report, use the package scripts:
+**AI regression evaluation**
 
 ```bash
-npm run test:chromium
-npm run report
+cd weekly-projects/ai-support-eval
+python -m unittest discover -s tests -v
+python evaluator.py --output reports/baseline.json
 ```
 
-## Run Python tests
+**AI test case generator (mocked API)**
 
 ```bash
-cd python
-python -m pip install -r requirements.txt
-pytest -v
+cd weekly-projects/ai-test-case-generator
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest
 ```
 
-### Postman
+For Windows PowerShell use `.venv\Scripts\Activate.ps1`. More setup details, assumptions and known limitations are in each project's README.
 
-Import a collection from [postman/collections](postman/collections/) and configure local variables. The GnuVPN collection contains 39 requests with environment-based configuration; the GoRest collection demonstrates a public API workflow. Use only authorized test data.
+## QA skills mapped to evidence
 
-## Tech stack
+| Capability | Where to review |
+| --- | --- |
+| Risk assessment, reproducible bug reports and traceability | [Checkout case study](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) |
+| API contracts, negative scenarios and database reconciliation | [Checkout API tests](weekly-projects/python-product-orders-api/tests/) |
+| Browser automation, Page Object Model and debugging artifacts | [Playwright e-commerce](weekly-projects/playwright-ecommerce-ui/) |
+| AI test design, deterministic regression and response validation | [AI evaluation](weekly-projects/ai-support-eval/) and [test case generator](weekly-projects/ai-test-case-generator/) |
+| CI/CD and test evidence | [GitHub Actions](https://github.com/JulSid58/qa-automation-portfolio/actions): workflow status, logs and uploaded artifacts where configured |
 
-JavaScript, Node.js, Playwright, Python, pytest, Selenium, FastAPI, HTTPX, requests, Postman, Git and GitHub Actions.
+## Additional exercises and examples
 
-## Verification scope
+These remain available for reference but are not the primary projects.
 
-The self-contained Product and Orders API suite and the [AI support evaluation project](weekly-projects/ai-support-eval/) each have dedicated CI workflows. The AI project uses synthetic responses, not a live model. Other projects have separate setup instructions and may need authorized test environments.
+- [Selenium + pytest product search](weekly-projects/selenium-product-search/) - Page Objects, explicit waits and UI assertions.
+- [Playwright API and UI examples](playwright/) - environment-configured authenticated API and UI checks; run only against approved test environments.
+- [Python API practice](python/) - JSONPlaceholder example.
+- [Python fundamentals](python-practice/) - learning exercises.
+- [Postman collections](postman/) - example request workflows and validations.
+- [Test documentation](test-documentation/) - earlier coverage and migration notes.
+
+## Verification and responsible testing
+
+The badges reflect the current GitHub Actions workflow results; use the linked runs to inspect logs and reports. The portfolio distinguishes local deterministic tests, public demo-site tests and checks that depend on an authorized test environment. The AI support project evaluates synthetic responses rather than claiming live model accuracy. Never commit credentials, private customer data or production configuration.
