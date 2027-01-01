@@ -1,0 +1,40 @@
+name: Payment reconciliation QA
+on:
+  pull_request:
+    paths:
+      - "weekly-projects/payment-reconciliation-lab/**"
+      - ".github/workflows/payment-reconciliation-lab.yml"
+  push:
+    branches: [main]
+    paths:
+      - "weekly-projects/payment-reconciliation-lab/**"
+      - ".github/workflows/payment-reconciliation-lab.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  payment-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: weekly-projects/payment-reconciliation-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: weekly-projects/payment-reconciliation-lab/requirements.txt
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run HTTP and SQL regression tests
+        run: python -m pytest -v --junitxml=reports/payment-results.xml
+      - name: Upload JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-qa-results
+          path: weekly-projects/payment-reconciliation-lab/reports/payment-results.xml
+          if-no-files-found: error
+          retention-days: 30
