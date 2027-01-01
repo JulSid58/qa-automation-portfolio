@@ -54,7 +54,7 @@ See [QA coverage matrix](QA-COVERAGE.md) for priorities, risks, automated eviden
 From this directory:
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
@@ -82,6 +82,6 @@ npm run report
 [![Playwright E-commerce UI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml)
 
 
-GitHub Actions runs the UI suite when files in this project or its workflow change, and on pull requests that modify the project. The workflow installs Chromium, executes the tests, and uploads the HTML report as an artifact. Failure screenshots, videos, and traces are retained by Playwright's test configuration.
+GitHub Actions runs the UI suite when files in this project or its workflow change, and on pull requests that modify the project. The workflow installs dependencies from the committed lockfile with `npm ci`, installs Chromium, executes the tests, and uploads the HTML report as an artifact. See the [dated evidence snapshot](../../docs/REVIEWER_EVIDENCE.md) for a permanent summary of an executed run. Failure screenshots, videos, and traces are retained by Playwright's test configuration.
 
 The workflow can also be started manually from the Actions tab using **Playwright E-commerce UI**.
