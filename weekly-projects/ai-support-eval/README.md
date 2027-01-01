@@ -4,7 +4,7 @@
 
 A QA portfolio lab for a fictional e-commerce support assistant. It separates **retrieval quality** from **answer quality**, catches regressions, and provides an optional local LLM integration using Ollama's HTTP API.
 
-[Read the verified evaluation report](EVALUATION_REPORT.md).
+[Read the verified fixture/regression report](EVALUATION_REPORT.md) and the [measured local-model experiment](LIVE_MODEL_REPORT.md).
 
 ## How it works
 
@@ -47,15 +47,21 @@ python evaluator.py --responses fixtures/regressed.json --output reports/regress
 
 ## Optional: test a real LLM locally
 
-Install [Ollama](https://ollama.com/download) and download a local instruction model that supports [structured output](https://docs.ollama.com/capabilities/structured-outputs). Do not select a cloud model. Start Ollama if it is not already running, then substitute your installed model name (the example below uses `qwen2.5:1.5b`):
+Install [Ollama](https://ollama.com/download) and download a local instruction model that supports [structured output](https://docs.ollama.com/capabilities/structured-outputs). Do not select a cloud model. Start Ollama locally if it is not already running, with cloud disabled (`OLLAMA_NO_CLOUD=1 ollama serve`); then use your installed model name (the example matches the measured Qwen2.5 run):
 
 ```bash
 ollama pull qwen2.5:1.5b
 python rag_lab.py --backend ollama --model qwen2.5:1.5b \
-  --repeats 3 --temperature 0.2 --output reports/ollama-eval.json
+  --repeats 2 --temperature 0.2 --num-ctx 2048 --num-predict 256 \
+  --num-thread 4 --prompt-profile strict-v1 --output reports/ollama-v1.json
+python rag_lab.py --backend ollama --model qwen2.5:1.5b \
+  --repeats 2 --temperature 0.2 --num-ctx 2048 --num-predict 256 \
+  --num-thread 4 --prompt-profile intent-aware-v2 --output reports/ollama-v2.json
 ```
 
-The script uses the local native chat API on `127.0.0.1:11434` by default. A model download requires bandwidth and disk space. Multiple repetitions may take time depending on the model and hardware. Nonzero exit codes are useful evidence, not necessarily a broken test harness: review whether the failure was in retrieval, model responses, or transport. The API request/response path is tested with mocks and an actual loopback HTTP test double; a real model run is not claimed in the committed report.
+The script uses the local native chat API on `127.0.0.1:11434` by default. A model download requires bandwidth and disk space. Multiple repetitions may take time depending on the model and hardware. Nonzero exit codes are useful evidence, not necessarily a broken test harness: review whether the failure was in retrieval, model responses, or transport. The CLI first checks that the local server is reachable and that the requested model is installed, records its exact digest, Ollama version, model family/quantization and inference settings, and rejects remote-model aliases. A preflight failure exits 2 before scoring. The API path is independently tested with mocks and a loopback HTTP test double. The separate [live experiment](LIVE_MODEL_REPORT.md) compares two instruction profiles on the same installed local model and unchanged synthetic test criteria. It is actual inference, not replay or a mock, and is intentionally separate from deterministic CI.
+
+Leave the seed unset to observe sampling variability across attempts (the measured experiment used this approach). To compare runs at a fixed seed, add `--seed 42`; reproducibility is still hardware- and runtime-dependent. The emitted runtime metadata records the supplied settings (a null seed or thread count means the model/server default was used).
 
 ## Test design (18 scenarios)
 
@@ -73,7 +79,7 @@ The fixture answers and gold documents are deliberately separate from the runtim
 
 ## Read the evidence
 
-The JSON report contains run mode, model name (if any), case ID, category, retrieved source IDs, retrieval recall, response failure codes, pass rate, critical failures and unstable cases. Live-mode reports also include p50/p95 response latency. Candidate answers and internal markers are not written into reports.
+The JSON report contains run mode, model name (if any), case ID, category, retrieved source IDs, retrieval recall, response failure codes, pass rate, critical failures and unstable cases. Live-mode reports also include p50/p95 end-to-end response latency, the installed model digest, Ollama version, run timestamps, platform, prompt profile and inference settings. New reports include the observed decision enum and citation count as bounded diagnostics; generated answers are never stored. Candidate answers and internal markers are not written into reports.
 
 Exit codes:
 - **0:** quality gate passed.
@@ -88,6 +94,7 @@ The gate requires the chosen pass-rate threshold (default 100%), zero critical p
 - [evaluator.py](evaluator.py): deterministic answer checks.
 - [fixtures/](fixtures/): fictional policies, evaluation cases, baseline and intentionally flawed candidates.
 - [tests/](tests/): unit, contract, local HTTP and command-line regression tests.
+- [evidence/](evidence/): the measured local-model result as machine-readable JSON; raw candidate answers are not stored.
 - [CI workflow](../../.github/workflows/ai-support-eval.yml): offline tests and reports, including expected-failure runs.
 
 ## Scope and limitations
