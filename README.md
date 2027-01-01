@@ -2,11 +2,20 @@
 
 Practical projects that demonstrate a progression from risk-based manual testing and API investigation to repeatable automation, CI and AI product quality. Everything here is a portfolio exercise or sanitized example; it does not represent a production system.
 
+## 60-second review
+
+- **QA thinking:** [Checkout defect case study](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) — requesting 9 units with only 8 in stock returned HTTP 201 in the original demo. The regression now checks the API response, persisted order, inventory and SQL together.
+- **Payments:** [Payment reconciliation case study](weekly-projects/payment-reconciliation-lab/QA_CASE_STUDY.md) — duplicate and late callback handling, exact currency/money checks, subscription state, and rollback verified via independent SQL.
+- **Automation:** [UI tests](weekly-projects/playwright-ecommerce-ui/), [API + database tests](weekly-projects/python-product-orders-api/tests/) and [Android Appium lab](weekly-projects/mobile-qa-appium/). All run in CI; Android device coverage is separate from host-only tests.
+- **AI quality:** [RAG evaluation](weekly-projects/ai-support-eval/EVALUATION_REPORT.md) and [bug triage evaluation](weekly-projects/ai-bug-triage/EVALUATION_REPORT.md). Offline fixture results are deliberately not presented as live-model accuracy.
+- **Evidence:** [Dated verification snapshot](docs/REVIEWER_EVIDENCE.md) — test counts, original CI runs and short result excerpts, readable without downloading temporary artifacts.
+
 ## Featured projects
 
 | Project | Why it matters | Stack and evidence |
 | --- | --- | --- |
 | [Checkout quality case study](weekly-projects/python-product-orders-api/) | Investigate a real defect in a fictional API, turn it into a regression, verify transactional inventory and reconcile API results with SQL. [Test plan + bug report](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) | Python, pytest, FastAPI, SQLite · [![API CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/product-orders-api.yml) |
+| [Payment reconciliation QA lab](weekly-projects/payment-reconciliation-lab/) | Verify duplicate/out-of-order callbacks, idempotent activation, failure/reversal, exact amounts and database rollback in a synthetic API. [Case study](weekly-projects/payment-reconciliation-lab/QA_CASE_STUDY.md) | Python, pytest, SQLite · [![Payment CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/payment-reconciliation-lab.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/payment-reconciliation-lab.yml) |
 | [E-commerce UI automation](weekly-projects/playwright-ecommerce-ui/) | Browser-based authentication, cart and checkout scenarios; Page Objects, positive/negative coverage and diagnostic reports. | JavaScript, Playwright · [![UI CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/playwright-ecommerce-ui.yml) |
 | [Android mobile QA automation lab](weekly-projects/mobile-qa-appium/) | Native demo app, 8 real emulator UI scenarios plus 8 host contract tests; checkout validation and diagnostic artifacts. [Verified Android run](https://github.com/JulSid58/qa-automation-portfolio/actions/runs/52912526792) | Python, pytest, Appium, UiAutomator2 · [![Mobile CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/mobile-qa-appium.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/mobile-qa-appium.yml) |
 | [LLM & RAG QA lab](weekly-projects/ai-support-eval/) | Evaluate retrieval, citations, answer quality, privacy and prompt injection across 18 scenarios; local Ollama integration and reproducible offline regression gate. [Verified report](weekly-projects/ai-support-eval/EVALUATION_REPORT.md) | Python, unittest, JSON, Ollama (optional) · [![AI evaluation CI](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml/badge.svg?branch=main)](https://github.com/JulSid58/qa-automation-portfolio/actions/workflows/ai-support-eval.yml) |
@@ -15,7 +24,7 @@ Practical projects that demonstrate a progression from risk-based manual testing
 
 ## Reviewer quick start
 
-The checkout, AI evaluation, and bug triage suites are self-contained. The Android project includes its own demo app; host tests run without an emulator. The generator unit tests mock the model, so a key is only required for a live generation run. The e-commerce UI suite uses a public demo site.
+The checkout, payment reconciliation, AI evaluation, and bug triage suites are self-contained. The Android project includes its own demo app; host tests run without an emulator. The generator unit tests mock the model, so a key is only required for a live generation run. The e-commerce UI suite uses a public demo site.
 
 Clone the repository and run these commands **from its root** (each block is independent).
 
@@ -29,11 +38,21 @@ python -m pip install -r requirements.txt
 python -m pytest -v
 ```
 
+**Payment callbacks + SQL verification**
+
+```bash
+cd weekly-projects/payment-reconciliation-lab
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
 **Playwright e-commerce UI**
 
 ```bash
 cd weekly-projects/playwright-ecommerce-ui
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
@@ -85,6 +104,7 @@ For Windows PowerShell use `.venv\Scripts\Activate.ps1`. More setup details, ass
 | --- | --- |
 | Risk assessment, reproducible bug reports and traceability | [Checkout case study](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) |
 | API contracts, negative scenarios and database reconciliation | [Checkout API tests](weekly-projects/python-product-orders-api/tests/) |
+| Payment state, idempotency, currency and rollback | [Payment case study](weekly-projects/payment-reconciliation-lab/QA_CASE_STUDY.md) |
 | Browser automation, Page Object Model and debugging artifacts | [Playwright e-commerce](weekly-projects/playwright-ecommerce-ui/) |
 | Native Android testing, UiAutomator2 and mobile failure diagnostics | [Mobile QA lab](weekly-projects/mobile-qa-appium/) |
 | Structured bug reports, explainable severity and duplicate detection | [AI bug triage](weekly-projects/ai-bug-triage/) |
