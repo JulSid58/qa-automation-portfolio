@@ -2,6 +2,13 @@
 
 Practical projects that demonstrate a progression from risk-based manual testing and API investigation to repeatable automation, CI and AI product quality. Everything here is a portfolio exercise or sanitized example; it does not represent a production system.
 
+## 60-second review
+
+- **QA thinking:** [Checkout defect case study](weekly-projects/python-product-orders-api/QA_CASE_STUDY.md) — requesting 9 units with only 8 in stock returned HTTP 201 in the original demo. The regression now checks the API response, persisted order, inventory and SQL together.
+- **Automation:** [UI tests](weekly-projects/playwright-ecommerce-ui/), [API + database tests](weekly-projects/python-product-orders-api/tests/) and [Android Appium lab](weekly-projects/mobile-qa-appium/). All run in CI; Android device coverage is separate from host-only tests.
+- **AI quality:** [RAG evaluation](weekly-projects/ai-support-eval/EVALUATION_REPORT.md) and [bug triage evaluation](weekly-projects/ai-bug-triage/EVALUATION_REPORT.md). Offline fixture results are deliberately not presented as live-model accuracy.
+- **Evidence:** [Dated verification snapshot](docs/REVIEWER_EVIDENCE.md) — test counts, original CI runs and short result excerpts, readable without downloading temporary artifacts.
+
 ## Featured projects
 
 | Project | Why it matters | Stack and evidence |
@@ -33,7 +40,7 @@ python -m pytest -v
 
 ```bash
 cd weekly-projects/playwright-ecommerce-ui
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
