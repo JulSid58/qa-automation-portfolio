@@ -32,7 +32,7 @@ In the retrieval regression, top-k = 1 prevents the multi-document question from
 
 ## Automated tests
 
-**33 tests passed** (12 original response-evaluator tests and 21 added retrieval, repeatability, gate, HTTP-contract and CLI tests). The local HTTP round-trip test uses a test double that mimics the model server's response format.
+**41 tests passed** in the expanded offline suite (12 response-evaluator and 29 retrieval, repeatability, gate, HTTP-contract, CLI and model-metadata tests). The original 33-test suite passed on 31 December; the additional 8 tests passed on 1 January. The local HTTP round-trip test uses a test double that mimics the model server's response format.
 
 To reproduce:
 
@@ -43,4 +43,4 @@ python rag_lab.py --responses regressed --output reports/rag-regressed.json
 python rag_lab.py --top-k 1 --output reports/rag-retrieval-regressed.json
 ```
 
-**Next verification:** run the optional Ollama backend against a downloaded local instruction model. The adapter and repeatable evaluation path are implemented, but no live-model inference scores are claimed here. The resulting JSON report can be compared across model configurations.
+**Live-model verification:** see the separate [measured local-model report](LIVE_MODEL_REPORT.md) for a real inference experiment. This report remains solely the controlled replay and regression baseline; its 54/54 result does not represent model accuracy.

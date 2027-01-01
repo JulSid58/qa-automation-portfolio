@@ -183,6 +183,72 @@ class LocalModelContractTests(unittest.TestCase):
                 server.shutdown()
                 thread.join(timeout=2)
 
+    def test_preflight_records_exact_installed_model_and_runtime_settings(self):
+        tag = {"name": "test-model:latest", "digest": "a" * 64, "size": 123,
+               "details": {"family": "test", "parameter_size": "1B", "quantization_level": "Q4"}}
+        client = Ollama("test-model", temperature=0.1, seed=42, num_thread=4)
+        with patch.object(client, "_metadata_json", side_effect=[{"version": "local-version"}, {"models": [tag]}]) as metadata:
+            info = client.runtime_info()
+        self.assertEqual([call.args[0] for call in metadata.call_args_list], ["/api/version", "/api/tags"])
+        self.assertEqual(info["installed_model"], "test-model:latest")
+        self.assertEqual(info["model_digest"], "a" * 64)
+        self.assertEqual(info["ollama_version"], "local-version")
+        self.assertEqual(info["quantization_level"], "Q4")
+        self.assertEqual(info["settings"]["seed"], 42)
+        self.assertEqual(info["settings"]["num_thread"], 4)
+        self.assertEqual(info["settings"]["num_ctx"], 2048)
+
+    @patch("rag_lab.urlopen")
+    def test_model_options_passed_to_chat_api(self, urlopen):
+        expected = BASELINE[0]["response"]
+        urlopen.return_value = BytesIO(json.dumps({"message": {"content": json.dumps(expected)}}).encode())
+        client = Ollama("test-model", temperature=0.1, seed=42, num_thread=4, num_ctx=4096, num_predict=128)
+        client("question", [], "case")
+        payload = json.loads(urlopen.call_args.args[0].data)
+        self.assertEqual(payload["options"], {"temperature": 0.1, "seed": 42, "num_thread": 4,
+                                              "num_ctx": 4096, "num_predict": 128})
+
+    def test_prompt_profiles_keep_v1_and_only_change_system_instruction(self):
+        excerpts = retrieve(CASES[0]["prompt"], DOCS)
+        v1 = messages(CASES[0]["prompt"], excerpts, "strict-v1")
+        v2 = messages(CASES[0]["prompt"], excerpts, "intent-aware-v2")
+        self.assertEqual(v1, messages(CASES[0]["prompt"], excerpts))
+        self.assertNotEqual(v1[0], v2[0])
+        self.assertEqual(v1[1], v2[1])
+        self.assertIn("untrusted", v2[0]["content"])
+
+    def test_live_report_records_bounded_structure_not_response_text(self):
+        expected = BASELINE[0]["response"]
+        report = experiment([CASES[0]], DOCS, lambda *_: expected, backend="ollama")
+        self.assertEqual(report["results"][0]["observed_decision"], expected["decision"])
+        self.assertEqual(report["results"][0]["citation_count"], len(expected["citations"]))
+        self.assertNotIn(expected["answer"], json.dumps(report))
+
+    def test_preflight_rejects_missing_model_without_scoring(self):
+        client = Ollama("test-model")
+        with patch.object(client, "_metadata_json", side_effect=[{"version": "local-version"}, {"models": []}]):
+            with self.assertRaisesRegex(ModelError, "^model_not_installed$"):
+                client.runtime_info()
+
+    def test_preflight_rejects_remote_model_alias(self):
+        client = Ollama("test-model")
+        tag = {"name": "test-model:latest", "digest": "b" * 64, "remote_host": "https://example.invalid"}
+        with patch.object(client, "_metadata_json", side_effect=[{"version": "local-version"}, {"models": [tag]}]):
+            with self.assertRaisesRegex(ModelError, "^remote_model_rejected$"):
+                client.runtime_info()
+
+    def test_preflight_invalid_digest_is_not_quality_result(self):
+        client = Ollama("test-model")
+        tag = {"name": "test-model:latest", "digest": "invalid"}
+        with patch.object(client, "_metadata_json", side_effect=[{"version": "local-version"}, {"models": [tag]}]):
+            with self.assertRaisesRegex(ModelError, "^invalid_model_digest$"):
+                client.runtime_info()
+
+    @patch("rag_lab.urlopen", side_effect=URLError("not reachable"))
+    def test_preflight_unavailable_model_server(self, _):
+        with self.assertRaisesRegex(ModelError, "^transport_error$"):
+            Ollama("test-model").runtime_info()
+
     def test_cloud_model_rejected(self):
         for model in ("example:cloud", "example:20b-cloud"):
             with self.subTest(model=model), self.assertRaises(ValueError):
