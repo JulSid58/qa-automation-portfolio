@@ -111,6 +111,29 @@ class PaymentAPI(unittest.TestCase):
         self.assertEqual(self.callback(event_id="event-2")[0], 409)
         self.assertEqual(len(self.sql_state()[2]), 1)
 
+    def test_event_identity_is_global_but_sequence_is_invoice_scoped(self):
+        # Two independent subscriptions must never affect each other's state.
+        self.invoice()
+        self.invoice(amount="7.50", invoice_id="inv-2")
+        self.assertEqual(self.callback()[0], 200)
+        invoice_one = self.sql_state()
+        invoice_two_pending = (("pending", 0, 750, "USD"), (0, 0), [])
+
+        # Reusing an applied event ID with another invoice must be rejected.
+        status, _ = self.callback(invoice_id="inv-2", amount="7.50")
+        self.assertEqual(status, 409)
+        self.assertEqual(self.sql_state(), invoice_one)
+        self.assertEqual(self.sql_state("inv-2"), invoice_two_pending)
+
+        # A distinct event can use sequence 1 on a different invoice.
+        status, result = self.callback(invoice_id="inv-2", event_id="event-2",
+                                      amount="7.50", sequence=1)
+        self.assertEqual((status, result["outcome"]), (200, "applied"))
+        self.assertEqual(self.sql_state(), invoice_one)
+        self.assertEqual(self.sql_state("inv-2"),
+                         (("paid", 1, 750, "USD"), (1, 1),
+                          [("event-2", 1, "applied")]))
+
     def test_duplicate_race_has_one_activation_and_one_event(self):
         self.invoice()
         with ThreadPoolExecutor(max_workers=4) as pool:
